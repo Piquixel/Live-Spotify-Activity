@@ -35,5 +35,3 @@ cspell.json
 *.tsbuildinfo
 
 .eslintcache
-.parcel-cache/*
-dist/*

@@ -1,0 +1,46 @@
+{
+	"[javascript]": {
+		"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+	},
+	"editor.codeActionsOnSave": {
+		"source.addMissingImports.ts": "explicit",
+		"source.fixAll.eslint": "explicit",
+		"source.fixAll.prettier": "explicit",
+		"source.fixAll.ts": "explicit",
+		"source.organizeImports": "explicit",
+		"source.organizeLinkDefinitions": "explicit",
+		"source.removeUnusedImports": "explicit",
+		"source.sortImports": "explicit"
+	},
+	"explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.expand": false,
+	"explorer.fileNesting.patterns": {
+		"*.css": "${capture}.css.map, ${capture}.min.css",
+		"*.js": "${capture}.js.map, ${capture}.test.js, ${capture}.min.js, ${capture}.d.ts",
+		"*.jsx": "${capture}.js",
+		"*.sass": "${capture}.css",
+		"*.scss": "${capture}.css",
+		"*.ts": "${capture}.js",
+		"*.tsx": "${capture}.ts",
+		"main.scss": "_*.scss",
+		"package.json": "package-lock.json, yarn.lock, pnpm-*.yaml, bun.lockb, bun.lock, .markdownlint.json, .prettier*, cspell.json, .eslint.*, eslint.*, .editorconfig",
+		"tsconfig.json": "tsconfig.*.json"
+	},
+	"prettier.configPath": ".prettierrc",
+	"prettier.documentSelectors": ["**/*.{html, css, json, jsonc, md}"],
+	"prettier.prettierPath": "./node_modules/prettier",
+	"workbench.colorCustomizations": {
+		"[Vira*]": {
+			"tab.activeBorder": "#ff669e5c",
+			"tab.activeModifiedBorder": "#ff669e"
+		}
+	},
+	"emmet.syntaxProfiles": {
+		"html": {
+			"filters": "bem"
+		}
+	}
+}

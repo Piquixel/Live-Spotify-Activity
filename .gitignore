@@ -18,8 +18,8 @@ coverage
 cspell.json
 .markdownlint.json
 
-.vscode/*
-!.vscode/extensions.json
+# .vscode/*
+# !.vscode/extensions.json
 .idea
 *.suo
 *.ntvs*

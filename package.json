@@ -48,15 +48,13 @@
     "vm-browserify": "^1.1.2"
   },
   "dependencies": {
-    "@kawarp/core": "^1.4.0",
-    "colorthief": "^3.5.0"
+    "@kawarp/core": "^1.4.0"
   },
   "peerDependencies": {
-    "sharp": "0.35.6",
     "typescript": "^6.0.3"
   },
   "scripts": {
     "start": "parcel src/index.html",
-    "build": "parcel build src/index.html --no-cache"
+    "build": "parcel build src/index.html"
   }
 }

@@ -1,5 +1,3 @@
-import { getColorSync, type Color } from 'colorthief'
-
 interface ColorResponse {
   hex: string;
   rgb: [number, number, number];
@@ -12,7 +10,7 @@ export function getCoverColor (img: string): Promise<ColorResponse> {
     colorSampler.crossOrigin = 'Anonymous'
 
     colorSampler.addEventListener('load', () => {
-      const color: Color | null = getColorSync(colorSampler)
+      const color = ColorThief.getColorSync(colorSampler)
       if (color == null) {
         resolve({
           hex: '#000',

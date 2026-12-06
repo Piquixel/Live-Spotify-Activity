@@ -142,6 +142,26 @@ declare namespace Lanyard {
   }
 }
 
+declare class ColorThief {
+  static getColorSync (image: HTMLImageElement): Color | null
+}
+
+interface Color {
+  rgb(gamut: 'srgb' | 'display-p3'): { r: number; g: number; b: number };
+  hex(): string;
+  hsl(): { h: number; s: number; l: number };
+  oklch(): { l: number; c: number; h: number };
+  css(format: 'rgb' | 'hsl' | 'oklch'): string;
+  array(): [number, number, number];
+  toString(): string;
+  gamut: 'srgb' | 'display-p3'
+  textColor: '#ffffff' | '#000000'
+  isDark: boolean
+  isLight: boolean
+  population: number
+  proportion: number
+}
+
 interface WS_RESPONSE {
   op: number;
   seq: number;

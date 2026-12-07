@@ -36,4 +36,5 @@ cspell.json
 
 .eslintcache
 .parcel-cache/*
+dist
 dist/*

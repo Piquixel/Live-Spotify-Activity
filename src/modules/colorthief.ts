@@ -1,10 +1,10 @@
-import { getColorSync, type Color } from 'colorthief'
-
 interface ColorResponse {
   hex: string;
   rgb: [number, number, number];
   text: string;
 }
+
+const { getColorSync } = ColorThief
 
 export function getCoverColor (img: string): Promise<ColorResponse> {
   return new Promise(resolve => {

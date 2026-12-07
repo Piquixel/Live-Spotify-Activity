@@ -31,7 +31,7 @@
     "crypto-browserify": "^3.12.1",
     "eslint": "^10.16.0",
     "events": "^3.3.0",
-    "neostandard": "^0.14.1",
+    "neostandard": "^0.14.2",
     "os-browserify": "^0.3.0",
     "parcel": "^2.16.4",
     "path-browserify": "^1.0.1",
@@ -48,11 +48,9 @@
     "vm-browserify": "^1.1.2"
   },
   "dependencies": {
-    "@kawarp/core": "^1.4.0",
-    "colorthief": "^3.5.0"
+    "@kawarp/core": "^1.4.0"
   },
   "peerDependencies": {
-    "sharp": "0.35.6",
     "typescript": "^6.0.3"
   },
   "scripts": {

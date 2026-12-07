@@ -3,3 +3,5 @@ allowBuilds:
   '@swc/core': false
   lmdb: false
   msgpackr-extract: false
+minimumReleaseAgeExclude:
+  - neostandard@0.14.2

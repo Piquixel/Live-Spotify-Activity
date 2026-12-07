@@ -1,84 +1,92 @@
 @use './styles/variables' as v;
 @use './styles/mixins' as m;
-@use './styles/keyframes';
 
 :root {
-  --default-background: var(--dominant-color, #333);
+  --default-background: var(--dominant-color, hsl(0 0% 20%));
 }
 
 html {
   color-scheme: dark;
 }
 
-.app-container {
+body {
   @include m.flex(column, center);
   background-color: var(--default-background);
-  transition: background 250ms linear;
-}
-
-img {
-  aspect-ratio: 1;
-  object-fit: cover;
+  transition: background 350ms ease;
+  padding-block: v.$space-md;
+  height: 100vh;
 }
 
 .track {
-  position: fixed;
+  position: relative;
   width: 420px;
-  height: calc(100% - var(--space-xl));
-  background-color: transparent;
-  margin-block: var(--space-sm);
-  border-radius: var(--radius-md);
+  height: 100%;
+  border-radius: v.$radius-md;
   overflow: hidden;
-  transition: background var(--transition-fast);
-  box-shadow: 0 0 25px 4px var(--shadow-color);
+  box-shadow: 0 0 25px 4px v.$shadow-color;
 
   &__container {
     position: relative;
     @include m.flex(column, $align: normal, $gap: 1rem);
-    padding: var(--space-md);
+    padding: v.$space-md;
     height: 100%;
 
-    & > *:not(.track__background) {
+    & > *:not(.track__background):not(.track__cover--transition) {
       position: relative;
       z-index: 1;
     }
   }
 
   &__heading {
-    @include m.flex($gap: var(--space-xs));
-    color: var(--text-normal);
+    @include m.flex($gap: v.$space-xs);
+    color: hsl(var(--contrast-hsl, 0 0 100));
     font:
       700 1rem/32px 'Nunito',
       sans-serif;
+    transition: color 350ms ease;
 
-    button {
+    #change-user-btn {
       font: inherit;
       font-weight: 900;
-      background-color: rgba(255, 255, 255, 0.08);
-      padding-inline: var(--space-xs);
-      border-radius: var(--radius-sm);
+      letter-spacing: 0.025rem;
+      background-color: hsl(var(--contrast-hsl, 0 0 100) / 0.12);
+      padding-inline: v.$space-xs;
+      border-radius: v.$radius-sm;
       color: inherit;
 
       &:hover {
-        background-color: rgba(255, 255, 255, 0.16);
+        background-color: hsl(var(--contrast-hsl, 0 0 100) / 0.18);
         text-decoration: underline;
       }
     }
   }
 
   &__cover {
-    opacity: 0;
-    border-radius: var(--radius-md);
-    animation: coverLoad 150ms ease 20ms 1 forwards;
-    box-shadow: 0 9px 20px 0 var(--shadow-color);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: v.$radius-md;
+    box-shadow: 0 9px 20px 0 v.$shadow-color;
+    transition: opacity 350ms ease;
+
+    &[data-hidden] {
+      opacity: 0;
+    }
+
+    &--transition {
+      box-shadow: none;
+      position: absolute;
+      width: 388px;
+      top: 64px;
+    }
   }
 
   &__info {
-    color: var(--text-normal);
+    color: hsl(var(--contrast-hsl, 0 0 100));
     font: 400 1rem/1 v.$font-main;
     white-space: nowrap;
     max-width: 100%;
     overflow: hidden;
+    transition: color 350ms ease;
 
     * {
       overflow: inherit;
@@ -91,15 +99,65 @@ img {
   }
 
   &__artist {
-    color: var(--text-muted);
+    color: hsl(var(--contrast-hsl, 0 0 100) / 0.5);
     line-height: 1.25;
   }
 
+  &__progress {
+    @include m.flex($gap: v.$space-sm);
+    margin-top: v.$space-md;
+    color: hsl(var(--contrast-hsl, 0 0 100) / 0.8);
+    transition: opacity 350ms ease;
+
+    &[data-hidden] {
+      opacity: 0;
+    }
+
+    & > i {
+      &:first-child {
+        text-align: end;
+      }
+      flex-basis: 36px;
+    }
+
+    & > progress {
+      appearance: none;
+      flex-grow: 1;
+      border-radius: v.$radius-round;
+      height: 5px;
+
+      &::-webkit-progress-bar {
+        background-color: hsl(var(--contrast-hsl, 0 0 100) / 0.2);
+      }
+
+      &::-webkit-progress-value {
+        background-color: hsl(var(--contrast-hsl, 0 0 100));
+        border-radius: v.$radius-round;
+      }
+    }
+  }
+
   &__background {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    @include m.absolute-fill;
     object-fit: fill;
+  }
+}
+
+#toasts-container {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  inset: 0;
+  @include m.flex(column, flex-end, center, v.$space-md);
+  padding-block: v.$space-md;
+
+  .toast {
+    background-color: hsl(0 0% 20%);
+    padding: 0.5rem 1rem;
+    font-family: v.$font-main;
+    border-radius: v.$radius-sm;
+    color: v.$text-normal;
+    font-size: 1rem;
+    box-shadow: 0 0 16px 2px v.$shadow-color;
   }
 }

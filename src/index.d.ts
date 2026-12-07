@@ -73,6 +73,7 @@ declare namespace Lanyard {
     small_image?: string;
     large_text?: string;
     large_image?: string;
+    large_url?: string;
   }
 
   interface ActivityEmoji {
@@ -107,11 +108,13 @@ declare namespace Lanyard {
     timestamps?: ActivityTimestamps;
     sync_id?: string;
     state?: string;
+    state_url?: string;
     session_id?: string;
     party?: ActivityParty;
     platform?: ActivityPlatform;
     flags?: number;
     details?: string;
+    details_url?: string;
     assets?: ActivityAssets;
     application_id?: string;
     content_classification?: CurrentClassification;
@@ -154,14 +157,13 @@ interface Color {
   css(format: 'rgb' | 'hsl' | 'oklch'): string;
   array(): [number, number, number];
   toString(): string;
-  gamut: 'srgb' | 'display-p3'
-  textColor: '#ffffff' | '#000000'
-  isDark: boolean
-  isLight: boolean
-  population: number
-  proportion: number
+  gamut: 'srgb' | 'display-p3';
+  textColor: '#ffffff' | '#000000';
+  isDark: boolean;
+  isLight: boolean;
+  population: number;
+  proportion: number;
 }
-
 
 interface WS_RESPONSE {
   op: number;

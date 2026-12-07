@@ -1,23 +1,17 @@
-@use "variables";
+@use 'variables';
 
 @mixin flex($direction: row, $justify: flex-start, $align: center, $gap: 0) {
-	display: flex;
-	flex-direction: $direction;
-	justify-content: $justify;
-	align-items: $align;
-	gap: $gap;
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
 }
 
 @mixin absolute-fill($w: 100%, $h: 100%) {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: $w;
-	height: $h;
-}
-
-@mixin glass($opacity: 0.5) {
-	background-color: hsla(0, 0%, 0%, $opacity);
-	backdrop-filter: blur(12px);
-	border: 1px solid var(--border-color);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $w;
+  height: $h;
 }
